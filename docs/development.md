@@ -19,6 +19,7 @@ pnpm start
 ## Checks
 
 ```bash
+pnpm db:generate
 pnpm typecheck
 pnpm test
 pnpm test:coverage

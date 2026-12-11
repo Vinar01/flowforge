@@ -10,6 +10,20 @@ A visual workflow orchestration platform built with React, TypeScript, GraphQL, 
 - Autosave, patch-based undo/redo, JSON import/export, workflow versions, and draft restoration.
 - Reusable UI components with keyboard interactions, themes, and Storybook documentation.
 
+## How it fits together
+
+The browser editor keeps graph topology, node configuration, selection, and undo history in Zustand. Apollo manages workflow and execution data fetched from the API. GraphQL handles domain operations, REST handles webhooks and file transport, and subscriptions carry execution events back to the canvas and inspector.
+
+The scheduler is independent of React. It uses adjacency lists, dependency counters, and a ready queue to schedule eligible nodes. Executions hold graph snapshots so editing a draft cannot change an in-flight run. Local persistence is the default; PostgreSQL support and production execution guarantees are described in the development notes.
+
+| Location | Responsibility |
+|---|---|
+| `apps/web` | Canvas, configuration, history, and monitoring |
+| `apps/api` | API, request adapters, and persistence |
+| `packages/workflow-engine` | Scheduling and node execution |
+| `packages/graph-utils` | Validation, traversal, layout, and critical paths |
+| `packages/ui` | Shared UI primitives and Storybook stories |
+
 ## Stack
 
 React, TypeScript, Vite, React Flow, Zustand, Apollo Client/Server, Express, Prisma, Vitest, and Playwright. Local development uses atomic file persistence; the optional PostgreSQL adapter is documented separately.

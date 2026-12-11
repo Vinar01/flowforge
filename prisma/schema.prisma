@@ -1,0 +1,17 @@
+generator client {
+ provider = "prisma-client-js"
+}
+datasource db {
+ provider = "postgresql"
+ url = env("DATABASE_URL")
+}
+model Workflow {
+ id String @id
+ data Json
+}
+model Execution {
+ id String @id
+ workflowId String
+ data Json
+ @@index([workflowId])
+}

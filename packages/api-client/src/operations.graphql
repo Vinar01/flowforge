@@ -1,0 +1,181 @@
+fragment GraphFields on WorkflowGraph {
+  nodes {
+    id
+    type
+    label
+    position
+    config
+    retry
+    timeoutMs
+  }
+  edges {
+    id
+    source
+    target
+    sourceHandle
+    targetHandle
+  }
+}
+fragment WorkflowFields on Workflow {
+  id
+  name
+  description
+  tags
+  updatedAt
+  revision
+  graph {
+    ...GraphFields
+  }
+  versions {
+    id
+    number
+    createdAt
+    graph {
+      ...GraphFields
+    }
+  }
+}
+fragment ExecutionFields on Execution {
+  id
+  workflowId
+  workflowName
+  versionId
+  status
+  startedAt
+  completedAt
+  durationMs
+  graph {
+    ...GraphFields
+  }
+  nodes {
+    nodeId
+    status
+    input
+    output
+    error
+    startedAt
+    completedAt
+    durationMs
+    attempts
+  }
+  logs(first: 200) {
+    nodes {
+      id
+      timestamp
+      nodeId
+      level
+      message
+    }
+    pageInfo {
+      endCursor
+      hasNextPage
+    }
+  }
+}
+query Workflows {
+  workflows {
+    ...WorkflowFields
+  }
+}
+query History($workflowId: ID, $after: String) {
+  executions(workflowId: $workflowId, first: 100, after: $after) {
+    nodes {
+      ...ExecutionFields
+    }
+    pageInfo {
+      endCursor
+      hasNextPage
+    }
+  }
+}
+query ExecutionDetail($id: ID!) {
+  execution(id: $id) {
+    ...ExecutionFields
+  }
+}
+query Logs($id: ID!, $after: String) {
+  execution(id: $id) {
+    id
+    logs(first: 200, after: $after) {
+      nodes {
+        id
+        timestamp
+        nodeId
+        level
+        message
+      }
+      pageInfo {
+        endCursor
+        hasNextPage
+      }
+    }
+  }
+}
+mutation Create($name: String!) {
+  createWorkflow(name: $name) {
+    ...WorkflowFields
+  }
+}
+mutation Save(
+  $id: ID!
+  $name: String!
+  $description: String!
+  $graph: JSON!
+  $revision: Int!
+) {
+  updateWorkflow(
+    id: $id
+    name: $name
+    description: $description
+    graph: $graph
+    revision: $revision
+  ) {
+    ...WorkflowFields
+  }
+}
+mutation Publish($id: ID!) {
+  publishWorkflow(id: $id) {
+    ...WorkflowFields
+  }
+}
+mutation Restore($id: ID!, $versionId: ID!) {
+  restoreVersion(id: $id, versionId: $versionId) {
+    ...WorkflowFields
+  }
+}
+mutation Duplicate($id: ID!) {
+  duplicateWorkflow(id: $id) {
+    ...WorkflowFields
+  }
+}
+mutation Delete($id: ID!) {
+  deleteWorkflow(id: $id)
+}
+mutation Run($workflowId: ID!, $idempotencyKey: String) {
+  startExecution(workflowId: $workflowId, idempotencyKey: $idempotencyKey) {
+    ...ExecutionFields
+  }
+}
+mutation Cancel($id: ID!) {
+  cancelExecution(id: $id) {
+    id
+    status
+  }
+}
+subscription Live($executionId: ID!) {
+  executionUpdated(executionId: $executionId) {
+    executionId
+    kind
+    nodeId
+    log {
+      id
+      timestamp
+      nodeId
+      level
+      message
+    }
+    execution {
+      ...ExecutionFields
+    }
+  }
+}

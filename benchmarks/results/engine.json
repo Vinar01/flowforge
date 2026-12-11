@@ -1,0 +1,276 @@
+{
+  "environment": {
+    "timestamp": "2026-12-07T08:44:55.315Z",
+    "node": "v25.8.0",
+    "platform": "darwin",
+    "architecture": "arm64",
+    "cpu": "Apple M1 Pro",
+    "logicalCores": 10,
+    "memoryBytes": 17179869184,
+    "warmups": 2,
+    "repetitions": 7
+  },
+  "execution": [
+    {
+      "concurrency": 1,
+      "nodes": 25,
+      "delayMs": 15,
+      "samples": [
+        {
+          "durationMs": 389.02420800000004,
+          "maxConcurrency": 1,
+          "orderCorrect": true,
+          "success": true
+        },
+        {
+          "durationMs": 398.45895900000005,
+          "maxConcurrency": 1,
+          "orderCorrect": true,
+          "success": true
+        },
+        {
+          "durationMs": 394.67812500000014,
+          "maxConcurrency": 1,
+          "orderCorrect": true,
+          "success": true
+        },
+        {
+          "durationMs": 392.8984169999999,
+          "maxConcurrency": 1,
+          "orderCorrect": true,
+          "success": true
+        },
+        {
+          "durationMs": 392.307417,
+          "maxConcurrency": 1,
+          "orderCorrect": true,
+          "success": true
+        },
+        {
+          "durationMs": 397.22970799999985,
+          "maxConcurrency": 1,
+          "orderCorrect": true,
+          "success": true
+        },
+        {
+          "durationMs": 395.4157500000001,
+          "maxConcurrency": 1,
+          "orderCorrect": true,
+          "success": true
+        }
+      ],
+      "summary": {
+        "median": 394.67812500000014,
+        "min": 389.02420800000004,
+        "max": 398.45895900000005,
+        "p25": 392.307417,
+        "p75": 397.22970799999985
+      }
+    },
+    {
+      "concurrency": 4,
+      "nodes": 25,
+      "delayMs": 15,
+      "samples": [
+        {
+          "durationMs": 103.18779200000017,
+          "maxConcurrency": 4,
+          "orderCorrect": true,
+          "success": true
+        },
+        {
+          "durationMs": 115.00183400000014,
+          "maxConcurrency": 4,
+          "orderCorrect": true,
+          "success": true
+        },
+        {
+          "durationMs": 107.22495799999979,
+          "maxConcurrency": 4,
+          "orderCorrect": true,
+          "success": true
+        },
+        {
+          "durationMs": 99.20250000000033,
+          "maxConcurrency": 4,
+          "orderCorrect": true,
+          "success": true
+        },
+        {
+          "durationMs": 96.92116700000042,
+          "maxConcurrency": 4,
+          "orderCorrect": true,
+          "success": true
+        },
+        {
+          "durationMs": 100.28999999999996,
+          "maxConcurrency": 4,
+          "orderCorrect": true,
+          "success": true
+        },
+        {
+          "durationMs": 99.6002499999995,
+          "maxConcurrency": 4,
+          "orderCorrect": true,
+          "success": true
+        }
+      ],
+      "summary": {
+        "median": 100.28999999999996,
+        "min": 96.92116700000042,
+        "max": 115.00183400000014,
+        "p25": 99.20250000000033,
+        "p75": 107.22495799999979
+      }
+    }
+  ],
+  "algorithms": [
+    {
+      "nodes": 100,
+      "samplesMs": [
+        0.421875,
+        0.3956669999997757,
+        0.38741699999991397,
+        0.39458299999932933,
+        0.3601250000001528,
+        0.35720799999944575,
+        0.31291700000019773
+      ],
+      "summary": {
+        "median": 0.38741699999991397,
+        "min": 0.31291700000019773,
+        "max": 0.421875,
+        "p25": 0.35720799999944575,
+        "p75": 0.3956669999997757
+      }
+    },
+    {
+      "nodes": 500,
+      "samplesMs": [
+        1.5456659999999829,
+        1.0123330000005808,
+        1.0684160000000702,
+        1.2539170000000013,
+        1.0437919999994847,
+        0.9656660000000556,
+        1.3490419999998267
+      ],
+      "summary": {
+        "median": 1.0684160000000702,
+        "min": 0.9656660000000556,
+        "max": 1.5456659999999829,
+        "p25": 1.0123330000005808,
+        "p75": 1.3490419999998267
+      }
+    },
+    {
+      "nodes": 1000,
+      "samplesMs": [
+        3.9826660000007905,
+        2.160208000000239,
+        2.029790999999932,
+        1.9170839999997042,
+        2.1369999999997162,
+        2.0510000000003856,
+        2.2502080000003843
+      ],
+      "summary": {
+        "median": 2.1369999999997162,
+        "min": 1.9170839999997042,
+        "max": 3.9826660000007905,
+        "p25": 2.029790999999932,
+        "p75": 2.2502080000003843
+      }
+    },
+    {
+      "nodes": 5000,
+      "samplesMs": [
+        12.910125000000335,
+        11.730457999999999,
+        12.185166999999637,
+        12.212125000000015,
+        10.861540999999306,
+        11.364583000000493,
+        10.948999999999614
+      ],
+      "summary": {
+        "median": 11.730457999999999,
+        "min": 10.861540999999306,
+        "max": 12.910125000000335,
+        "p25": 10.948999999999614,
+        "p75": 12.212125000000015
+      }
+    }
+  ],
+  "scheduler": {
+    "nodes": 500,
+    "samplesMs": [
+      5.779833999999937,
+      4.461457999999766,
+      4.300249999999323,
+      4.985375000000204,
+      5.0367910000004485,
+      5.103749999999309,
+      3.9967500000002474
+    ],
+    "summary": {
+      "median": 4.985375000000204,
+      "min": 3.9967500000002474,
+      "max": 5.779833999999937,
+      "p25": 4.300249999999323,
+      "p75": 5.103749999999309
+    }
+  },
+  "history": [
+    {
+      "mode": "snapshots",
+      "nodes": 1000,
+      "operations": 100,
+      "serializedBytes": 14095390,
+      "samplesMs": [
+        189.53762499999993,
+        173.422458,
+        173.05191600000035,
+        190.0856249999997,
+        179.93874999999935,
+        185.7609999999995,
+        396.95229199999994
+      ],
+      "summary": {
+        "median": 185.7609999999995,
+        "min": 173.05191600000035,
+        "max": 396.95229199999994,
+        "p25": 173.422458,
+        "p75": 190.0856249999997
+      }
+    },
+    {
+      "mode": "patches",
+      "nodes": 1000,
+      "operations": 100,
+      "serializedBytes": 14983,
+      "samplesMs": [
+        8.182834000000184,
+        8.180000000000291,
+        8.789499999999862,
+        8.228250000000116,
+        20.472749999999905,
+        8.162624999999935,
+        8.108958000000712
+      ],
+      "summary": {
+        "median": 8.182834000000184,
+        "min": 8.108958000000712,
+        "max": 20.472749999999905,
+        "p25": 8.162624999999935,
+        "p75": 8.789499999999862
+      }
+    }
+  ],
+  "limitations": [
+    "Execution compares the same scheduler at concurrency 1 and 4; 24 deterministic 15ms asynchronous tasks.",
+    "Node scheduling figures include graph validation, snapshots, UUID generation and logs.",
+    "Serialized history bytes measure representation size, not V8 heap usage.",
+    "Single-host development measurements; no cross-machine or production claims."
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "noEmit": true,
+    "types": ["node", "vite/client"],
+    "baseUrl": ".",
+    "paths": {
+      "@flowforge/shared-types": ["packages/shared-types/src/index.ts"],
+      "@flowforge/graph-utils": ["packages/graph-utils/src/index.ts"],
+      "@flowforge/workflow-engine": ["packages/workflow-engine/src/index.ts"],
+      "@flowforge/ui": ["packages/ui/src/index.tsx"],
+      "@flowforge/api-client": ["packages/api-client/src/index.ts"]
+    }
+  },
+  "include": ["apps", "packages", "tests", "benchmarks", "*.ts", ".storybook"]
+}

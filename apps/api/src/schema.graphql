@@ -1,0 +1,132 @@
+scalar JSON
+
+type WorkflowNode {
+  id: ID!
+  type: String!
+  label: String!
+  position: JSON!
+  config: JSON!
+  retry: JSON
+  timeoutMs: Int
+}
+type WorkflowEdge {
+  id: ID!
+  source: ID!
+  target: ID!
+  sourceHandle: String
+  targetHandle: String
+}
+type WorkflowGraph {
+  nodes: [WorkflowNode!]!
+  edges: [WorkflowEdge!]!
+}
+type WorkflowVersion {
+  id: ID!
+  number: Int!
+  createdAt: String!
+  graph: WorkflowGraph!
+}
+type Workflow {
+  id: ID!
+  name: String!
+  description: String!
+  tags: [String!]!
+  graph: WorkflowGraph!
+  versions: [WorkflowVersion!]!
+  updatedAt: String!
+  revision: Int!
+}
+type NodeExecution {
+  nodeId: ID!
+  status: String!
+  input: JSON
+  output: JSON
+  error: String
+  startedAt: String
+  completedAt: String
+  durationMs: Float!
+  attempts: Int!
+}
+type ExecutionLog {
+  id: ID!
+  timestamp: String!
+  nodeId: ID
+  level: String!
+  message: String!
+}
+type PageInfo {
+  endCursor: String
+  hasNextPage: Boolean!
+}
+type LogConnection {
+  nodes: [ExecutionLog!]!
+  pageInfo: PageInfo!
+}
+type Execution {
+  id: ID!
+  workflowId: ID!
+  workflowName: String!
+  versionId: String!
+  graph: WorkflowGraph!
+  status: String!
+  startedAt: String!
+  completedAt: String
+  durationMs: Float!
+  nodes: [NodeExecution!]!
+  logs(first: Int = 100, after: String): LogConnection!
+}
+type ExecutionConnection {
+  nodes: [Execution!]!
+  pageInfo: PageInfo!
+}
+type Statistics {
+  total: Int!
+  success: Int!
+  failed: Int!
+  cancelled: Int!
+  averageDurationMs: Float!
+}
+type ExecutionEvent {
+  executionId: ID!
+  kind: String!
+  nodeId: ID
+  log: ExecutionLog
+  execution: Execution!
+}
+type Query {
+  workflows: [Workflow!]!
+  workflow(id: ID!): Workflow!
+  executions(
+    workflowId: ID
+    first: Int = 30
+    after: String
+  ): ExecutionConnection!
+  execution(id: ID!): Execution!
+  nodeExecution(executionId: ID!, nodeId: ID!): NodeExecution
+  statistics(workflowId: ID): Statistics!
+}
+type Mutation {
+  createWorkflow(name: String!): Workflow!
+  updateWorkflow(
+    id: ID!
+    name: String!
+    description: String!
+    graph: JSON!
+    revision: Int!
+  ): Workflow!
+  deleteWorkflow(id: ID!): Boolean!
+  duplicateWorkflow(id: ID!): Workflow!
+  publishWorkflow(id: ID!): Workflow!
+  restoreVersion(id: ID!, versionId: ID!): Workflow!
+  startExecution(
+    workflowId: ID!
+    input: JSON
+    idempotencyKey: String
+  ): Execution!
+  cancelExecution(id: ID!): Execution!
+}
+type Subscription {
+  executionUpdated(executionId: ID!): ExecutionEvent!
+  nodeUpdated(executionId: ID!): ExecutionEvent!
+  logAdded(executionId: ID!): ExecutionEvent!
+}
